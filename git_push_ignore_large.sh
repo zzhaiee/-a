@@ -30,7 +30,7 @@ echo "[1/5] 正在扫描大于 ${SIZE_THRESHOLD_MB}MB 的文件..."
 echo ""
 
 # 查找所有大于阈值的文件 (排除 .git 目录和脚本自身)
-LARGE_FILES=$(find . -type f -size +${SIZE_THRESHOLD_MB}c -not -path './.git/*' -not -path "./${SCRIPT_NAME}" 2>/dev/null)
+LARGE_FILES=$(find . -type f -size +${SIZE_THRESHOLD}c -not -path './.git/*' -not -path "./${SCRIPT_NAME}" 2>/dev/null)
 
 if [ -z "$LARGE_FILES" ]; then
     echo "  ✅ 没有发现超过 ${SIZE_THRESHOLD_MB}MB 的大文件。"
